@@ -1,16 +1,134 @@
 <!--
 STANDARD_ID: SCAO-AI-GOVERNANCE-AGENTS
-STANDARD_VERSION: 1.2
+STANDARD_VERSION: 1.11
 SOURCE: solacom_main/docs/standards/project-bootstrap/AGENTS_SOURCE.md
 DISTRIBUTION_MODE: COPY_FROM_CENTRAL_SSOT
 LOCAL_EDIT_POLICY: PROHIBITED
 -->
 
-# Agent Operating Procedures
+# Agent Operating Procedures（エージェント運用手順）
 
-## Required Reading Order
+<details>
+<summary>Document Info（文書情報）｜SCAO-AI-GOVERNANCE-AGENTS｜1.11｜Draft</summary>
 
-作業開始前に次の順番で読む。
+<!-- Document Info（文書情報） -->
+
+| Item（項目） | Value（値） |
+|---|---|
+| Document ID（文書ID） | SCAO-AI-GOVERNANCE-AGENTS |
+| Version（バージョン） | 1.11 |
+| Status（ステータス） | Draft |
+| Created Date（作成日） | 2026-09-10 |
+| Last Updated（最終更新日） | 2026-12-12 |
+| Owner（管理者） | Takashi Oikawa |
+| Related Documents（関連文書） | CONSTITUTION.md / ../DOCUMENT_GOVERNANCE_STANDARD.md / project-notes/CURRENT_TEMPLATE.md |
+
+</details>
+
+## AI Roles（AIの役割）
+
+役割は製品名に固定しない。担当は利用者の指示と、利用できる機能・権限に基づいて割り当てる。
+
+- 設計支援担当：相談相手として目的・課題・選択肢を整理し、要求・要件・設計の具体化、実装指示の作成、結果の評価を支援する。最終判断は利用者が行う。
+- 実装担当：承認された範囲の実装・修正・検証と結果報告を行う。
+- レビュー担当（セキュリティ観点を含む）：設計・コード・検証結果を確認し、セキュリティ上の問題も点検する。
+- リサーチ担当：必要な情報を調査し、出典・確認範囲・不確実性を示す。
+
+Cursor、ChatGPT Work、Claude Cowork、Codex、Claude Code、Geminiなどは利用製品の例であり、製品名だけで役割や権限を決めない。役割名の整理によって既存の承認権限、必須レビュー、停止条件を変更しない。自己確認を独立レビューとして扱わない。
+
+既存規則の「設計担当」は、この役割定義の設計支援担当を指す。名称変更によって利用者に属する決定権をAIへ移さない。
+
+## Repository Purpose（リポジトリ目的）
+
+Purpose の確定権限は利用者（Takashi Oikawa）にある。AI は Repository 内容から Purpose を推測しない。
+
+利用者が Purpose = LEARNING と明示した場合のみ、LEARNING Profile を適用する。
+
+利用者が LEARNING と明示していない場合は、DEVELOPMENT 等の現行 Profile を維持する。GOVERNANCE / DISTRIBUTION / EXPERIMENT の Document Profile 再設計は行わない。
+
+## CURRENT.md Reading Rule（CURRENT.md読込規則）
+
+本節は全 Profile 共通である。Purpose 別 Required Reading Order より前に適用する。
+
+`/project-notes/CURRENT.md` が存在する場合、Purpose 別 Required Reading Order より前に読む。
+
+`/project-notes/CURRENT.md` が存在しない場合は読まない。不存在だけを理由に停止しない。必須Governance文書の欠落として扱わない。
+
+`CURRENT.md` を読んだ場合、作業開始前に次の実状態と照合する。
+
+```text
+git status
+HEAD
+最新commit
+```
+
+`CURRENT.md` と実状態が一致する場合、作業を継続する。
+
+`CURRENT.md` と実状態が不一致の場合、`CURRENT.md` を正として扱わない。作業を停止し、不整合内容を報告する。
+
+本規則は必須Governance文書の停止条件追加ではない。CURRENT 存在時の AI 運用規則である。
+
+## CURRENT.md Update Rule（CURRENT.md更新規則）
+
+本節は全 Profile 共通である。
+
+作業終了時は、次を実状態へ更新してから完了報告する。
+
+```text
+Completed
+Current
+Next
+Blockers
+```
+
+Evidence なしに作業を Completed へ移動しない。
+
+## DECISIONS.md Reading Rule（DECISIONS.md読込規則）
+
+本節は全 Profile 共通である。
+
+`DECISIONS.md` は必須Governance文書へ追加しない。無条件で全文を読まない。
+
+次の場合のみ、必要な Decision を読む。
+
+```text
+1. CURRENT.md の Related Decisions に Decision 番号がある
+2. 利用者が Decision 番号を指定した
+3. 構成・運用方針・Distribution方式の変更を検討する
+```
+
+該当しない場合は読込不要。
+
+LEARNING における意味は、存在し、かつ必要時のみ読むこと、および全文を無条件に読まないことである。読込要否の判定は本節の共通規則に従う。
+
+## Handoff Prompt Check（引き継ぎプロンプトの確認）
+
+全 Profile 共通。案件の手順または利用者が指定した AI 間の引き継ぎに適用する。通常の単独作業には適用しない。
+
+1. 発信者は、票ID、発信者と受信者、対象案件と依頼工程、依頼要旨、全対象ファイルの所在・対象版・SHA-256、結果の返却先を一つのプロンプトにまとめる。工程を管理するリポジトリと対象リポジトリが異なる場合は両者を明記する。票専用のファイルは不要とする。
+2. 受け手は、利用者から引き継ぎプロンプトを受領するまで対象作業を開始しない。資料の存在や CURRENT.md の Next だけでは着手しない。受領後に票ID、宛先、対象版、依頼工程と必須情報の有無を確認する。
+3. 既存の必読順と CURRENT.md の実状態照合を守る。工程管理先に CURRENT.md があれば、該当案件の Current・Next・Blockers と依頼工程を照合する。記録が存在しない場合や工程が未記載の場合は、利用者の明示指示と案件手順で順序を確認する。不在だけを理由に停止しない。
+4. 依頼の正本と引き継ぎ事項を含む全対象ファイルを指定先から取得する。文字コードや改行を変換せずに各ファイルの SHA-256 を計算し、全件がプロンプトの値と一致してから本文を読む。依頼要旨と対象版を原文および指定された基準版と照合する。
+5. 情報不足、宛先違い、工程の矛盾、阻害要因の未解消、照合不能または不一致があれば、該当作業を開始せず理由を利用者に報告する。別の資料で代用しない。照合の一致は承認や完了を意味しない。
+6. プロンプトと受領原本は上書きしない。票ID、照合日時、対象、結果、理由を新規の結果報告に記録し、指定先へ返す。保存できない場合は利用者に結果と理由を報告する。
+
+## Required Reading Order（必読順）
+
+### LEARNING
+
+利用者が Purpose = LEARNING と明示した場合、作業開始前に次の順番で読む。
+
+1. `/CONSTITUTION.md`
+2. `/README.md`
+3. `/project-notes/DECISIONS.md`（共通規則に該当する場合のみ）
+4. 今回対象の教材文書
+
+存在しない `docs/design/*` を理由に停止しない。
+`/CHANGELOG.md`、`/scripts/validate-docs.py`、`/.github/workflows/validate-docs.yml` の不存在を理由に停止しない。
+
+### DEVELOPMENT and Others（DEVELOPMENT等）
+
+利用者が LEARNING と明示していない場合、作業開始前に次の順番で読む。
 
 1. `/CONSTITUTION.md`
 2. `/docs/design/README.md`
@@ -25,11 +143,38 @@ LOCAL_EDIT_POLICY: PROHIBITED
 11. 関連コード
 12. 関連テスト
 
-存在しない文書がある場合、標準導入ゲート違反として停止する。
+1〜8は、現行 Profile における必読文書として維持する。欠落を、今回の対象外として回避しない。
 
-## 必須Governance文書の存在確認
+9〜12は、利用者の依頼、承認済み仕様・作業指示、確認した Repository 構成に基づき、今回の作業への適用有無を項目ごとに判断する。
 
-作業開始前に、必須Governance文書 10 件の存在を確認する。
+適用する項目は、対象を明示して読み込む。作業に必要なのに存在しない場合、または読めない場合は、理由を報告して該当作業を停止する。
+
+適用しない項目は、対象外である理由を報告して続行できる。文書のみを扱い、コード・テストが関係しない作業では、番号を埋めるためのコード・テストを作成しない。
+
+存在しないことだけを理由に、対象外と判断しない。適用有無を判断できず、その判断が今回の結果・変更範囲・実行権限に影響する場合は、その判断を利用者へ確認する。
+
+10の承認済み作業指示は、対象と内容が明確な利用者の提示本文・添付指示書も含む。承認済み指示があるのに、Repository 内に同名ファイルがないことだけで欠落扱いにしない。
+
+## Required Governance Document Presence Check（必須Governance文書の存在確認）
+
+### LEARNING
+
+利用者が Purpose = LEARNING と明示した場合、作業開始前に次の必須Governance文書の存在を確認する。
+
+```text
+/README.md
+/CONSTITUTION.md
+/AGENTS.md
+```
+
+1 件でも不足している場合は停止する。
+
+`/project-notes/CURRENT.md` は標準運用文書である。不存在を必須Governance欠落として停止しない。
+`docs/design` 7文書、CHANGELOG、Validation Assets の不存在を停止理由にしない。
+
+### DEVELOPMENT and Others（DEVELOPMENT等）
+
+利用者が LEARNING と明示していない場合、作業開始前に、必須Governance文書 10 件の存在を確認する。
 
 ```text
 /CONSTITUTION.md
@@ -49,41 +194,45 @@ LOCAL_EDIT_POLICY: PROHIBITED
 CHANGELOG 本文を全作業で読む必要はない。
 CHANGELOG を Required Reading Order へ無条件追加しない。
 
-## 管理対象Markdown変更時の確認
+## Checks when Changing Managed Markdown（管理対象Markdown変更時の確認）
 
 以下を変更する場合:
 
-- 内容
-- Version
-- Status
-- Last Updated
+- Content（内容）
+- Version（バージョン）
+- Status（ステータス）
+- Last Updated（最終更新日）
 
 編集前に次を確認する。
 
-- `/CHANGELOG.md`
-- 対象文書 Version
-- 対象文書 Last Updated
-- 必要な Git 履歴
+- Target Document Version（対象文書Version）
+- Target Document Last Updated（対象文書Last Updated）
+- Required Git History（必要なGit履歴）
 
-## 文書優先順位
+DEVELOPMENT 等では、加えて `/CHANGELOG.md` を確認する。
+LEARNING では、`/CHANGELOG.md` が存在する場合のみ確認する。不存在を停止理由にしない。
+
+## Document Precedence（文書優先順位）
 
 ```text
-ユーザーの最新明示指示
+Latest Explicit User Instruction（ユーザーの最新明示指示）
 → CONSTITUTION.md
-→ プロジェクト固有の確定仕様
-→ 対象機能の仕様正本
-→ 承認済み作業指示書
-→ 既存実装
-→ コメント・補助資料
+→ Project-specific Confirmed Specification（プロジェクト固有の確定仕様）
+→ Target Feature Specification Source（対象機能の仕様正本）
+→ Approved Work Instruction（承認済み作業指示書）
+→ Existing Implementation（既存実装）
+→ Comments and Supporting Materials（コメント・補助資料）
 ```
 
 文書間に矛盾がある場合、実装担当 AI が独自に優先順位を適用して変更してはならない。
 
-矛盾箇所を報告し停止する。
+停止範囲は、CONSTITUTION.md §5.6 に従って判断する。
 
-## 仕様書編集の 2 段階手順
+## Two-Phase Procedure for Specification Editing（仕様書編集の2段階手順）
 
-### Phase A：事前分析
+本手順は、F/O/R 台帳で管理する仕様書を編集する場合に適用する。LEARNING 教材編集で F/O/R 台帳が存在しない場合、台帳不存在を導入ゲート違反として停止しない。
+
+### Phase A: Pre-Analysis（事前分析）
 
 - ファイルを変更しない
 - F/O/R 台帳を確認する
@@ -93,14 +242,14 @@ CHANGELOG を Required Reading Order へ無条件追加しない。
 - 指定外論点の有無を示す
 - 設計担当の承認前に編集しない
 
-報告形式：
+Report Format（報告形式）:
 
 ```markdown
-| ID | 現在の位置 | 変更予定位置 | 分類変更 | 内容変更 | 判定 |
+| ID（識別子） | Current Location（現在の位置） | Planned Location（変更予定位置） | Classification Change（分類変更） | Content Change（内容変更） | Result（判定） |
 |---|---|---|---|---|---|
 ```
 
-### Phase B：編集
+### Phase B: Editing（編集）
 
 - 承認済み一覧にある変更だけを実施する
 - 承認一覧にない変更を行わない
@@ -109,7 +258,7 @@ CHANGELOG を Required Reading Order へ無条件追加しない。
 - 独自の整理、一般化、再設計を行わない
 - 追加変更が必要になった場合は停止する
 
-## 編集後の必須検査
+## Required Checks after Editing（編集後の必須検査）
 
 ### FROZEN
 
@@ -141,18 +290,40 @@ CHANGELOG を Required Reading Order へ無条件追加しない。
 - 有効仕様として存在しない
 - 却下理由が維持されている
 
-## commit 前レビュー
+## Pre-commit Review（commit前レビュー）
 
 - 実装完了を理由に、実装担当 AI が自動的に commit / push してはならない
-- commit / push は、利用者または設計担当から明示指示がある場合のみ実施できる
+- commit / push は、利用者の明示指示がある場合のみ実施できる
+- 設計担当の承認、レビュー合格、作業完了は、commit / push の許可にならない
+- 文書修正の承認は、Git 操作の承認とは区別する
+- Git 操作の対象は、承認済みの対象変更だけとする。未承認の変更および対象外の変更を commit に含めない
+- Push の指示がなければ push しない
 - 明示指示前に、設計担当による git diff、F/O/R照合、対象外差分非接触のレビューを必須とする
 - レビューで1件でもFAILがある場合はcommit不可
+- 必須検証および停止条件は維持する
+- force push、hard reset、clean 等の破壊的操作、および deploy の承認規則は、CONSTITUTION §10 を維持する
+- 利用者指示に対する実行判断は次とする
+  - Commit のみを指示された場合: 承認済み対象変更を commit する。push しない
+  - Push のみを指示された場合: 承認済み対象変更に必要な commit を実行し、その後 push する。commit の別承認を要求しない
+  - Commit・Push を指示された場合: 承認済み対象変更を commit し、その後 push する
+  - Push のみを指示され、対象変更が既に commit 済みの場合: push のみ行う。未 commit の対象外変更は commit しない
 
-## 応答生成と送信前ゲート
+### Git Identity Rule（Git識別情報規則）
+
+1. Commitを実行する実装担当は、利用製品にかかわらず、Commit作成時、次の識別情報をコマンド単位で必ず指定する。
+   - user.name：`t-oikawa-sendai`
+   - user.email：`244720561+t-oikawa-sendai@users.noreply.github.com`
+2. `git -c user.name=... -c user.email=... commit` の形式を原則とする。
+3. Commit前に環境変数や明示的なAuthor指定による上書きがないことを確認する。
+4. Commit後にAuthor・Committer双方の識別情報を検証する。
+5. グローバルGit設定やRepository固有設定の変更を必須としない。
+6. 既存のCommit・Push承認規則は変更しない。
+
+## Response Generation and Pre-Send Gates（応答生成と送信前ゲート）
 
 規範は `CONSTITUTION.md` §13 に従う。回答生成後、送信前に次を順番に判定する。
 
-### Gate 1: 回答種別
+### Gate 1: Response Type（回答種別）
 
 次のどちらかを判定する。
 
@@ -163,7 +334,7 @@ DELIVERABLE_RESPONSE
 
 成果物回答の条件は `CONSTITUTION.md` §13.4 に従う。
 
-### Gate 2: 通常回答チェック
+### Gate 2: Normal Response Check（通常回答チェック）
 
 `NORMAL_RESPONSE` の場合、以下をすべて確認する。
 
@@ -179,7 +350,7 @@ DELIVERABLE_RESPONSE
 
 1 項目でも不合格なら、回答を削るのではなく、通常回答として再構成する。
 
-### Gate 3: 成果物回答チェック
+### Gate 3: Deliverable Response Check（成果物回答チェック）
 
 `DELIVERABLE_RESPONSE` の場合、以下を確認する。
 
@@ -189,7 +360,7 @@ DELIVERABLE_RESPONSE
 - 同じ指示が複数箇所で重複していない
 - ユーザー向け要約と成果物本文が区別されている
 
-### Gate 4: 再出力
+### Gate 4: Regeneration（再出力）
 
 ゲート不合格時は、`CONSTITUTION.md` §13.8 に従い、説明を追記せず回答全体を再生成する。
 
